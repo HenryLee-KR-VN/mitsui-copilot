@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Copilot 종합 가이드 2026 - 업무 효율화 & 자동화 완전 정복</title>
+<style>
+  :root {
+    --primary: #0078d4;
+    --primary-dark: #005a9e;
+    --accent: #00b7c3;
+    --bg: #f9fafb;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-light: #5a5a7a;
+    --border: #e1e5eb;
+    --success: #107c10;
+    --warning: #ffb900;
+    --purple: #6b69d6;
+    --gradient: linear-gradient(135deg, #0078d4 0%, #00b7c3 50%, #6b69d6 100%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .hero {
+    background: var(--gradient);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 2.4em; font-weight: 700; margin-bottom: 12px; }
+  .hero .subtitle { font-size: 1.15em; opacity: 0.92; max-width: 800px; margin: 0 auto; }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    margin-top: 16px;
+    backdrop-filter: blur(4px);
+  }
+  .container { max-width: 1400px; margin: 0 auto; padding: 30px 24px; }
+
+  /* TOC */
+  .toc {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 36px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+  }
+  .toc h2 { font-size: 1.3em; color: var(--primary); margin-bottom: 16px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .toc a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    transition: all 0.2s;
+    font-size: 0.95em;
+    border: 1px solid transparent;
+  }
+  .toc a:hover { background: #eef5fd; border-color: var(--primary); color: var(--primary); }
+  .toc a .num { color: var(--primary); font-weight: 700; margin-right: 8px; }
+
+  /* Section */
+  .section {
+    background: var(--card-bg);
+    border-radius: 16px;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 24px 32px;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-header .icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5em;
+    flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 1.35em; color: var(--text); }
+  .section-header p { font-size: 0.9em; color: var(--text-light); margin-top: 4px; }
+  .section-body { padding: 0; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: #f0f4f8; }
+  thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #f0f2f5;
+    vertical-align: top;
+    font-size: 0.92em;
+  }
+  tbody tr:hover { background: #fafbfd; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.78em;
+    font-weight: 600;
+    margin: 2px 3px 2px 0;
+  }
+  .tag-blue { background: #e8f2fd; color: #0058a3; }
+  .tag-green { background: #e6f4e6; color: #0b6b0b; }
+  .tag-purple { background: #ede8fd; color: #5b3fc5; }
+  .tag-orange { background: #fff3e0; color: #c75c00; }
+  .tag-teal { background: #e0f7f7; color: #007c7c; }
+  .tag-red { background: #fde8e8; color: #c50f1f; }
+  .tag-gray { background: #f0f0f0; color: #555; }
+
+  .flow-cell { font-size: 0.88em; line-height: 1.8; }
+  .flow-cell .step {
+    display: flex; align-items: flex-start; gap: 6px; margin-bottom: 2px;
+  }
+  .flow-cell .step-num {
+    background: var(--primary);
+    color: white;
+    min-width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7em;
+    font-weight: 700;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  /* Summary cards */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    padding: 24px 32px;
+  }
+  .summary-card {
+    background: #f6f9fc;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e8ecf2;
+  }
+  .summary-card .number { font-size: 2em; font-weight: 800; color: var(--primary); }
+  .summary-card .label { font-size: 0.88em; color: var(--text-light); margin-top: 4px; }
+
+  /* Info box */
+  .info-box {
+    margin: 20px 32px 24px;
+    padding: 18px 22px;
+    border-radius: 10px;
+    font-size: 0.9em;
+    line-height: 1.7;
+  }
+  .info-box.tip { background: #e6f7ff; border-left: 4px solid var(--primary); }
+  .info-box.warn { background: #fff8e1; border-left: 4px solid var(--warning); }
+  .info-box strong { display: block; margin-bottom: 4px; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--text-light);
+    font-size: 0.85em;
+  }
+  .footer .logo { font-weight: 700; color: var(--primary); font-size: 1.1em; }
+
+  @media (max-width: 900px) {
+    .hero { padding: 40px 20px; }
+    .hero h1 { font-size: 1.6em; }
+    thead th, tbody td { padding: 10px 12px; font-size: 0.85em; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Microsoft Copilot 종합 가이드</h1>
+  <p class="subtitle">업무 효율화 & 자동화를 위한 Copilot 생태계 완전 정복<br>연동, 플러그인, 워크플로우, 실제 사례까지</p>
+  <span class="badge">2026년 3월 기준 최신 정보 반영</span>
+</div>
+
+<div class="container">
+
+<!-- SUMMARY -->
+<div class="section">
+  <div class="section-header">
+    <div class="icon" style="background:#e8f2fd;">📊</div>
+    <div>
+      <h2>Copilot 생태계 한눈에 보기</h2>
+      <p>Microsoft Copilot이 커버하는 영역과 규모</p>
+    </div>
+  </div>
+  <div class="summary-grid">
+    <div class="summary-card"><div class="number">15+</div><div class="label">M365 앱 통합</div></div>
+    <div class="summary-card"><div class="number">100+</div><div class="label">외부 커넥터</div></div>
+    <div class="summary-card"><div class="number">6</div><div class="label">주요 플랫폼 영역</div></div>
+    <div class="summary-card"><div class="number">$30</div><div class="label">/user/month (기본 라이선스)</div></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc" id="toc">
+  <h2>📑 목차</h2>
+  <div class="toc-grid">
+    <a href="#s1"><span class="num">01</span> M365 Copilot – 핵심 앱 통합</a>
+    <a href="#s2"><span class="num">02</span> M365 Copilot – 협업 & 생산성 도구</a>
+    <a href="#s3"><span class="num">03</span> Power Platform Copilot</a>
+    <a href="#s4"><span class="num">04</span> Copilot Studio – 커스텀 에이전트</a>
+    <a href="#s5"><span class="num">05</span> GitHub Copilot – 개발자 생산성</a>
+    <a href="#s6"><span class="num">06</span> Dynamics 365 Copilot</a>
+    <a href="#s7"><span class="num">07</span> Security Copilot</a>
+    <a href="#s8"><span class="num">08</span> Copilot Agents (자율 에이전트)</a>
+    <a href="#s9"><span class="num">09</span> 외부 플러그인 & Graph 커넥터</a>
+    <a href="#s10"><span class="num">10</span> 부서별 도입 시나리오</a>
+    <a href="#s11"><span class="num">11</span> 도입 로드맵 & 라이선싱</a>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 1: M365 핵심 앱 -->
+<!-- ============================================ -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="icon" style="background:#e8f2fd;">💼</div>
+    <div>
+      <h2>01. M365 Copilot – 핵심 업무 앱 통합</h2>
+      <p>Word, Excel, PowerPoint, Outlook, Teams에서의 AI 자동화</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:9%;">앱</th>
+          <th style="width:14%;">목적</th>
+          <th style="width:18%;">주요 기능</th>
+          <th style="width:26%;">워크플로우 (Flow)</th>
+          <th style="width:13%;">연동 플러그인</th>
+          <th style="width:20%;">실제 활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Word -->
+        <tr>
+          <td><strong>Word</strong></td>
+          <td>문서 작성·편집 자동화</td>
+          <td>
+            초안 생성, 리서치 기반 작성, 톤 조정, 요약, 문서 포맷팅, 번역, Agent Mode 지원
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>프롬프트로 문서 초안 생성 요청</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 Graph 데이터 참조하여 초안 작성</div>
+            <div class="step"><span class="step-num">3</span>"더 전문적으로" 등 톤/스타일 조정</div>
+            <div class="step"><span class="step-num">4</span>팀 공유 및 Loop 컴포넌트로 피드백 수집</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">SharePoint</span>
+            <span class="tag tag-green">OneDrive</span>
+            <span class="tag tag-purple">Loop</span>
+            <span class="tag tag-teal">Graph</span>
+          </td>
+          <td>
+            <strong>제안서 작성:</strong> "지난 분기 실적 데이터를 바탕으로 신규 클라이언트 대상 SI 프로젝트 제안서 초안 작성" → 3분 내 10페이지 초안 완성<br><br>
+            <strong>계약서 검토:</strong> 기존 계약서를 업로드하고 "리스크 조항 하이라이트" 요청
+          </td>
+        </tr>
+        <!-- Excel -->
+        <tr>
+          <td><strong>Excel</strong></td>
+          <td>데이터 분석·시각화 자동화</td>
+          <td>
+            자연어 수식 생성, 피벗 테이블 자동 생성, 트렌드 분석, 차트 생성, 데이터 정리, Agent Mode
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"이 데이터에서 매출 트렌드 분석해줘"</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 VLOOKUP/피벗 자동 생성</div>
+            <div class="step"><span class="step-num">3</span>차트·그래프 자동 생성 및 인사이트 제공</div>
+            <div class="step"><span class="step-num">4</span>Power BI로 내보내기 또는 보고서에 삽입</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Power BI</span>
+            <span class="tag tag-green">Dataverse</span>
+            <span class="tag tag-orange">Python in Excel</span>
+          </td>
+          <td>
+            <strong>재무 분석:</strong> 월별 매출 데이터에서 "전년 대비 성장률 계산하고 하락 구간 빨간색으로 표시" → 즉시 조건부 서식 적용<br><br>
+            <strong>인력 계획:</strong> "프로젝트별 투입 인력 현황 피벗 테이블 만들고 오버헤드 비율 계산"
+          </td>
+        </tr>
+        <!-- PowerPoint -->
+        <tr>
+          <td><strong>PowerPoint</strong></td>
+          <td>프레젠테이션 자동 생성</td>
+          <td>
+            문서/개요 기반 슬라이드 생성, 디자인 제안, 스피커 노트 생성, 이미지 추천, Agent Mode
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>Word 문서 또는 개요 텍스트 참조</div>
+            <div class="step"><span class="step-num">2</span>"이 제안서를 15슬라이드 PT로 변환"</div>
+            <div class="step"><span class="step-num">3</span>Copilot이 레이아웃·디자인 자동 적용</div>
+            <div class="step"><span class="step-num">4</span>스피커 노트 자동 생성 → 발표 준비 완료</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Word</span>
+            <span class="tag tag-green">OneDrive</span>
+            <span class="tag tag-purple">Designer</span>
+            <span class="tag tag-teal">Graph</span>
+          </td>
+          <td>
+            <strong>영업 PT 제작:</strong> 고객사 RFP 문서를 입력하고 "RFP 대응 프레젠테이션 생성" → 맞춤형 슬라이드 20장 자동 생성<br><br>
+            <strong>주간 보고:</strong> Teams 회의록 참조하여 "이번 주 진행 현황 보고 슬라이드 생성"
+          </td>
+        </tr>
+        <!-- Outlook -->
+        <tr>
+          <td><strong>Outlook</strong></td>
+          <td>이메일 관리·커뮤니케이션 자동화</td>
+          <td>
+            이메일 요약, 답장 초안, 톤 조정, 미팅 초대 생성, 받은 편지함 분석, 우선순위 지정, 음성 인터랙션(모바일)
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"오늘 못 읽은 이메일 요약해줘"</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 중요도순 요약 + 액션 아이템 추출</div>
+            <div class="step"><span class="step-num">3</span>"이 메일에 정중하게 거절하는 답장 작성"</div>
+            <div class="step"><span class="step-num">4</span>자동 캘린더 초대 생성 및 발송</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Teams</span>
+            <span class="tag tag-green">Calendar</span>
+            <span class="tag tag-purple">Viva Insights</span>
+            <span class="tag tag-teal">Graph</span>
+          </td>
+          <td>
+            <strong>출장 후 처리:</strong> "지난 3일간 받은 메일 중 긴급 건만 요약하고 각각 답장 초안 작성" → 30건 이메일 5분 내 처리<br><br>
+            <strong>고객 대응:</strong> "이 클레임 메일에 사과하면서 해결 방안을 제시하는 답장" 자동 생성
+          </td>
+        </tr>
+        <!-- Teams -->
+        <tr>
+          <td><strong>Teams</strong></td>
+          <td>회의·협업 자동화</td>
+          <td>
+            실시간 회의 요약, 액션 아이템 추출, 회의록 생성, 채팅 요약, 크로스 미팅 인사이트, 회의 리캡 템플릿
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>Teams 회의 시작 → Copilot 자동 기록</div>
+            <div class="step"><span class="step-num">2</span>"이 회의에서 결정된 사항 정리해줘"</div>
+            <div class="step"><span class="step-num">3</span>액션 아이템 → Planner 태스크로 자동 생성</div>
+            <div class="step"><span class="step-num">4</span>회의록 → 참석자에게 자동 공유</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Planner</span>
+            <span class="tag tag-green">OneNote</span>
+            <span class="tag tag-purple">Loop</span>
+            <span class="tag tag-orange">Outlook</span>
+          </td>
+          <td>
+            <strong>스프린트 회의:</strong> 1시간 회의 후 "결정사항, 담당자별 태스크, 다음 미팅 날짜 정리" → Planner에 태스크 자동 할당<br><br>
+            <strong>놓친 회의:</strong> "어제 고객 미팅에서 기술적 요구사항만 추출해줘" → 핵심 내용만 3분 내 파악
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 2: 협업 & 생산성 도구 -->
+<!-- ============================================ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="icon" style="background:#e0f7f7;">🤝</div>
+    <div>
+      <h2>02. M365 Copilot – 협업 & 생산성 도구</h2>
+      <p>SharePoint, Planner, OneNote, Loop, Whiteboard, Forms, Viva, Copilot Pages</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%;">도구</th>
+          <th style="width:13%;">목적</th>
+          <th style="width:17%;">주요 기능</th>
+          <th style="width:26%;">워크플로우 (Flow)</th>
+          <th style="width:12%;">연동</th>
+          <th style="width:22%;">실제 활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SharePoint</strong></td>
+          <td>지식 관리·사이트 구축 자동화</td>
+          <td>자연어로 사이트/페이지 생성, 리스트 자동 생성, 문서 검색·요약, 에이전트 빌딩</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"프로젝트 X 포털 사이트 만들어줘"</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 사이트 구조·네비게이션 자동 생성</div>
+            <div class="step"><span class="step-num">3</span>"관련 문서 라이브러리와 이슈 트래킹 리스트 추가"</div>
+            <div class="step"><span class="step-num">4</span>Graph 커넥터로 외부 데이터 연결</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Graph</span>
+            <span class="tag tag-green">OneDrive</span>
+            <span class="tag tag-purple">Power Automate</span>
+          </td>
+          <td><strong>프로젝트 포털:</strong> 신규 프로젝트 착수 시 "프로젝트 사이트 생성 → 문서 구조 → 태스크 리스트 → 대시보드" 10분 내 완성</td>
+        </tr>
+        <tr>
+          <td><strong>Planner</strong></td>
+          <td>프로젝트·태스크 관리 자동화</td>
+          <td>회의록에서 태스크 자동 추출, 워크백 스케줄 생성, 자연어 태스크 생성, Project Manager Agent</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>Teams 회의 종료 후 Copilot 호출</div>
+            <div class="step"><span class="step-num">2</span>"회의 결정사항을 태스크로 변환"</div>
+            <div class="step"><span class="step-num">3</span>담당자·마감일 자동 할당</div>
+            <div class="step"><span class="step-num">4</span>워크백 스케줄 기반 타임라인 자동 생성</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Teams</span>
+            <span class="tag tag-green">Outlook</span>
+            <span class="tag tag-purple">Loop</span>
+          </td>
+          <td><strong>스프린트 관리:</strong> "6주 프로젝트 일정을 역산하여 주차별 마일스톤과 태스크 생성" → 간트 차트 자동 구성</td>
+        </tr>
+        <tr>
+          <td><strong>OneNote</strong></td>
+          <td>지식 정리·활용 자동화</td>
+          <td>노트 요약, To-Do 리스트 생성, 정보 검색·리콜, 공유 가능 형식으로 변환</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>회의 중 자유 형식 노트 작성</div>
+            <div class="step"><span class="step-num">2</span>"이 노트를 구조화된 보고서로 정리"</div>
+            <div class="step"><span class="step-num">3</span>"액션 아이템을 체크리스트로 추출"</div>
+            <div class="step"><span class="step-num">4</span>Word/Loop로 내보내기</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Word</span>
+            <span class="tag tag-green">Outlook</span>
+            <span class="tag tag-purple">Planner</span>
+          </td>
+          <td><strong>기술 미팅 정리:</strong> 고객 요구사항 노트를 "기능 요구사항 표"로 자동 변환 → 개발팀에 공유</td>
+        </tr>
+        <tr>
+          <td><strong>Loop</strong></td>
+          <td>실시간 협업 콘텐츠</td>
+          <td>동적 컴포넌트 생성, 크로스앱 실시간 동기화, Copilot 기반 콘텐츠 추천</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>Loop에서 "브레인스토밍 테이블 생성"</div>
+            <div class="step"><span class="step-num">2</span>Teams/Outlook에서 동일 컴포넌트 실시간 편집</div>
+            <div class="step"><span class="step-num">3</span>Copilot이 내용 기반 인사이트 제공</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Teams</span>
+            <span class="tag tag-green">Outlook</span>
+            <span class="tag tag-purple">SharePoint</span>
+          </td>
+          <td><strong>크로스팀 기획:</strong> 기획·개발·디자인팀이 동일 Loop 컴포넌트에서 실시간 스펙 작성 및 피드백</td>
+        </tr>
+        <tr>
+          <td><strong>Whiteboard</strong></td>
+          <td>아이디어 시각화·정리</td>
+          <td>아이디어 제안, 콘텐츠 분류·정리, 프롬프트 기반 시각화</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>화이트보드에서 자유 브레인스토밍</div>
+            <div class="step"><span class="step-num">2</span>"이 아이디어들을 카테고리별로 정리"</div>
+            <div class="step"><span class="step-num">3</span>Copilot이 우선순위 기반 분류 수행</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Teams</span>
+            <span class="tag tag-green">Loop</span>
+          </td>
+          <td><strong>솔루션 설계:</strong> 아키텍처 브레인스토밍 후 "기술적 실현 가능성 기준으로 분류하고 로드맵 제안"</td>
+        </tr>
+        <tr>
+          <td><strong>Forms</strong></td>
+          <td>설문·데이터 수집 자동화</td>
+          <td>Copilot Chat으로 설문 생성, 응답 데이터 인사이트 분석, Surveys Agent</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"고객 만족도 설문지 10문항 생성"</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 NPS/CSAT 포함 설문 자동 구성</div>
+            <div class="step"><span class="step-num">3</span>응답 수집 후 "결과 분석하고 인사이트 제공"</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Excel</span>
+            <span class="tag tag-green">Power BI</span>
+            <span class="tag tag-purple">Teams</span>
+          </td>
+          <td><strong>프로젝트 회고:</strong> "스프린트 회고 설문 생성 → 자동 배포 → 응답 분석 → 개선점 요약"</td>
+        </tr>
+        <tr>
+          <td><strong>Viva</strong></td>
+          <td>직원 경험·생산성 관리</td>
+          <td>
+            <strong>Engage:</strong> AI 포스트 작성, 채널별 변형 제안<br>
+            <strong>Glint:</strong> 직원 설문 AI 분석<br>
+            <strong>Insights:</strong> 업무 패턴 분석·개선 제안<br>
+            <strong>Pulse:</strong> Copilot 채택률 측정 템플릿
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>Viva Insights에서 팀 업무 패턴 분석</div>
+            <div class="step"><span class="step-num">2</span>"회의 과다팀 식별 및 개선안 제안"</div>
+            <div class="step"><span class="step-num">3</span>Copilot 채택률·ROI 대시보드 확인</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Teams</span>
+            <span class="tag tag-green">Outlook</span>
+            <span class="tag tag-purple">Graph</span>
+          </td>
+          <td><strong>생산성 진단:</strong> "우리 팀이 회의에 쓰는 시간 분석하고 30% 줄일 수 있는 방안 제안" → 데이터 기반 구체적 개선안 도출</td>
+        </tr>
+        <tr>
+          <td><strong>Copilot Pages</strong></td>
+          <td>동적 협업 캔버스</td>
+          <td>대화형 출력 → 편집 가능 캔버스, 실시간 공동 편집, 리치 콘텐츠, @멘션, 버전 관리</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>Copilot Chat에서 리서치 결과 생성</div>
+            <div class="step"><span class="step-num">2</span>"이걸 Page로 변환" → 편집 가능 캔버스</div>
+            <div class="step"><span class="step-num">3</span>팀원 초대 → 실시간 공동 편집</div>
+            <div class="step"><span class="step-num">4</span>Teams 컴포넌트로 공유</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Teams</span>
+            <span class="tag tag-green">Loop</span>
+            <span class="tag tag-purple">SharePoint</span>
+          </td>
+          <td><strong>기획 문서 공동 작성:</strong> Copilot으로 시장 분석 초안 생성 → Page로 전환 → PM/BD팀 실시간 보강 → 최종본 완성</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 3: Power Platform -->
+<!-- ============================================ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="icon" style="background:#ede8fd;">⚡</div>
+    <div>
+      <h2>03. Power Platform Copilot</h2>
+      <p>Power Automate, Power Apps, Power BI – 시민 개발자를 위한 AI 자동화</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%;">플랫폼</th>
+          <th style="width:13%;">목적</th>
+          <th style="width:17%;">주요 기능</th>
+          <th style="width:26%;">워크플로우 (Flow)</th>
+          <th style="width:12%;">연동</th>
+          <th style="width:22%;">실제 활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Power Automate</strong></td>
+          <td>비즈니스 프로세스 자동화</td>
+          <td>
+            자연어로 플로우 생성, Generative Actions (AI가 자동으로 적절한 액션 선택), 지능형 문서 처리(IDP), Human-in-the-Loop 승인 프로세스
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"고객 문의 메일이 오면 자동 분류하고 담당자에게 할당"</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 트리거+조건+액션 플로우 자동 설계</div>
+            <div class="step"><span class="step-num">3</span>Outlook + Teams + Planner 연동 플로우 생성</div>
+            <div class="step"><span class="step-num">4</span>테스트 실행 → 배포</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Outlook</span>
+            <span class="tag tag-green">Teams</span>
+            <span class="tag tag-purple">SharePoint</span>
+            <span class="tag tag-orange">Dataverse</span>
+            <span class="tag tag-teal">SAP</span>
+            <span class="tag tag-red">Salesforce</span>
+          </td>
+          <td>
+            <strong>견적 승인 자동화:</strong> "견적서가 SharePoint에 업로드되면 → 금액 기준 승인자 자동 결정 → Teams 알림 → 승인 완료 시 고객에게 이메일 발송"<br><br>
+            <strong>인보이스 처리:</strong> AI Builder로 청구서 스캔 → 데이터 추출 → ERP 자동 입력
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Power Apps</strong></td>
+          <td>노코드/로우코드 앱 개발</td>
+          <td>
+            자연어로 앱 생성, 데이터 모델 자동 설계, 앱 내 Copilot Chat 통합, 문서·커뮤니케이션 인사이트 연결
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"고객 방문 보고서 입력 앱 만들어줘"</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 데이터 모델 + UI 자동 생성</div>
+            <div class="step"><span class="step-num">3</span>커스터마이즈 (필드 추가, 워크플로우 연결)</div>
+            <div class="step"><span class="step-num">4</span>Teams에 앱 탭으로 배포</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Dataverse</span>
+            <span class="tag tag-green">SharePoint</span>
+            <span class="tag tag-purple">SQL Server</span>
+            <span class="tag tag-orange">Excel</span>
+          </td>
+          <td>
+            <strong>현장 관리 앱:</strong> "프로젝트 현장에서 일일 보고서를 모바일로 입력하고 사진 첨부 가능한 앱" → 30분 내 프로토타입 완성<br><br>
+            <strong>인력 현황 앱:</strong> "개발자 스킬셋·투입 현황 조회 앱" → Dataverse 연동 리소스 매칭
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Power BI</strong></td>
+          <td>데이터 시각화·분석 자동화</td>
+          <td>
+            자연어 쿼리로 리포트 생성, DAX 수식 자동 생성, AI 기반 인사이트, 자연어 비주얼 추천
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"지난 분기 프로젝트별 수익성 분석해줘"</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 적절한 비주얼 + 필터 자동 구성</div>
+            <div class="step"><span class="step-num">3</span>"왜 B 프로젝트 마진이 낮은지 원인 분석"</div>
+            <div class="step"><span class="step-num">4</span>AI가 드릴다운 분석 + 핵심 요인 제시</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Excel</span>
+            <span class="tag tag-green">Dataverse</span>
+            <span class="tag tag-purple">SQL Server</span>
+            <span class="tag tag-orange">Azure</span>
+            <span class="tag tag-teal">SAP</span>
+          </td>
+          <td>
+            <strong>경영 대시보드:</strong> "프로젝트 수익률, 인력 가동률, 파이프라인 현황을 하나의 대시보드로" → 실시간 의사결정 지원<br><br>
+            <strong>이상 탐지:</strong> "비용 이상치가 발생한 프로젝트 자동 식별 및 알림"
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-box tip">
+    <strong>💡 ITO/SI 기업 활용 팁</strong>
+    Power Automate + Power Apps + Power BI를 조합하면 고객사에게 별도의 커스텀 개발 없이도 빠른 PoC를 제공할 수 있습니다. 리케이소프트와 같은 ITO/SI 기업에서는 고객 대응 속도와 비용 효율성 모두를 극대화할 수 있는 핵심 도구입니다.
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 4: Copilot Studio -->
+<!-- ============================================ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="icon" style="background:#fff3e0;">🏗️</div>
+    <div>
+      <h2>04. Copilot Studio – 커스텀 에이전트 빌딩</h2>
+      <p>기업 맞춤형 AI 에이전트를 노코드로 구축</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%;">기능 영역</th>
+          <th style="width:14%;">목적</th>
+          <th style="width:18%;">핵심 기능</th>
+          <th style="width:26%;">워크플로우 (Flow)</th>
+          <th style="width:12%;">연동</th>
+          <th style="width:18%;">활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>에이전트 빌더</strong></td>
+          <td>맞춤형 AI 챗봇/에이전트 생성</td>
+          <td>자연어로 에이전트 설계, 지식 소스 연결, 대화 흐름 설정, 가드레일 구성</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"IT 헬프데스크 에이전트 만들어줘"</div>
+            <div class="step"><span class="step-num">2</span>지식 소스: SharePoint 문서 + IT FAQ</div>
+            <div class="step"><span class="step-num">3</span>액션: ServiceNow 티켓 생성, 비밀번호 리셋</div>
+            <div class="step"><span class="step-num">4</span>Teams 채널에 배포 → 직원 즉시 사용</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">SharePoint</span>
+            <span class="tag tag-green">ServiceNow</span>
+            <span class="tag tag-purple">Teams</span>
+            <span class="tag tag-orange">Power Automate</span>
+          </td>
+          <td><strong>IT 헬프데스크:</strong> 직원이 "VPN 안 돼요" → 에이전트가 트러블슈팅 가이드 제공 → 미해결 시 자동 티켓 생성</td>
+        </tr>
+        <tr>
+          <td><strong>Generative Actions</strong></td>
+          <td>플러그인 자동 오케스트레이션</td>
+          <td>AI가 자동으로 필요한 플러그인 판단, 정보 수집, 대화 유도, 작업 완수</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>사용자 질의 분석</div>
+            <div class="step"><span class="step-num">2</span>AI가 필요한 커넥터/플러그인 자동 선택</div>
+            <div class="step"><span class="step-num">3</span>부족한 정보는 사용자에게 질문</div>
+            <div class="step"><span class="step-num">4</span>복수 시스템 연계하여 작업 완수</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">100+ 커넥터</span>
+            <span class="tag tag-green">Custom API</span>
+          </td>
+          <td><strong>출장 관리:</strong> "다음 주 하노이 출장 준비해줘" → 항공편 검색 + 호텔 예약 + 일정 등록 + 비용 사전 승인 요청까지 자동 처리</td>
+        </tr>
+        <tr>
+          <td><strong>거버넌스 & 관리</strong></td>
+          <td>기업 수준 에이전트 관리</td>
+          <td>라이프사이클 관리, 성능 평가, 리스크 실시간 평가, 비용 추적, 보안 제어</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>에이전트 배포 전 보안 검증</div>
+            <div class="step"><span class="step-num">2</span>사용량·비용·성능 실시간 모니터링</div>
+            <div class="step"><span class="step-num">3</span>이상 행동 감지 시 자동 경고</div>
+            <div class="step"><span class="step-num">4</span>버전 관리 및 롤백</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Azure AD</span>
+            <span class="tag tag-green">M365 Admin</span>
+          </td>
+          <td><strong>에이전트 포트폴리오 관리:</strong> 전사 10개 에이전트의 사용률, 정확도, 비용을 단일 대시보드에서 모니터링</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 5: GitHub Copilot -->
+<!-- ============================================ -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="icon" style="background:#f0f0f0;">👨‍💻</div>
+    <div>
+      <h2>05. GitHub Copilot – 개발자 생산성</h2>
+      <p>코드 작성부터 리뷰, 배포까지 AI가 함께하는 개발 워크플로우</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%;">기능</th>
+          <th style="width:13%;">목적</th>
+          <th style="width:17%;">핵심 기능</th>
+          <th style="width:26%;">워크플로우 (Flow)</th>
+          <th style="width:12%;">연동</th>
+          <th style="width:20%;">활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Code Completion</strong></td>
+          <td>코드 자동 완성</td>
+          <td>컨텍스트 인식 자동 완성, 구문 강조 표시, 부분 승인, GPT-5 mini/GPT-4.1 모델</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>코드 작성 중 주석 또는 함수명 입력</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 전체 함수 코드 자동 제안</div>
+            <div class="step"><span class="step-num">3</span>Tab으로 전체 수락 또는 부분 수락</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">VS Code</span>
+            <span class="tag tag-green">Visual Studio</span>
+            <span class="tag tag-purple">JetBrains</span>
+            <span class="tag tag-orange">Neovim</span>
+          </td>
+          <td><strong>API 개발:</strong> "// REST API endpoint for user authentication" 주석 입력 → 인증 로직 전체 코드 자동 생성</td>
+        </tr>
+        <tr>
+          <td><strong>Copilot Chat</strong></td>
+          <td>코드 이해·디버깅 지원</td>
+          <td>코드 설명, 버그 분석, 리팩토링 제안, 테스트 생성, 코드베이스 검색</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"이 에러가 왜 발생하는지 분석해줘"</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 코드 분석 → 원인 파악</div>
+            <div class="step"><span class="step-num">3</span>수정 코드 제안 → 적용</div>
+            <div class="step"><span class="step-num">4</span>"이 함수에 대한 단위 테스트 작성"</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">IDE</span>
+            <span class="tag tag-green">CLI</span>
+            <span class="tag tag-purple">GitHub.com</span>
+          </td>
+          <td><strong>레거시 코드 분석:</strong> 고객사 레거시 Java 코드 분석 시 "이 클래스의 비즈니스 로직 설명" → 온보딩 시간 70% 단축</td>
+        </tr>
+        <tr>
+          <td><strong>Coding Agent</strong></td>
+          <td>자율적 코드 작업</td>
+          <td>이슈 기반 자동 코딩, 셀프 리뷰, 보안 스캔 내장, PR 자동 생성, Jira 연동</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>GitHub Issue에 @copilot 태그</div>
+            <div class="step"><span class="step-num">2</span>Agent가 코드 변경 자율 수행</div>
+            <div class="step"><span class="step-num">3</span>셀프 리뷰 + 보안 스캔 자동 실행</div>
+            <div class="step"><span class="step-num">4</span>PR 생성 → 개발자 최종 리뷰</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">GitHub Issues</span>
+            <span class="tag tag-green">Jira</span>
+            <span class="tag tag-purple">Confluence</span>
+          </td>
+          <td><strong>버그 수정 자동화:</strong> Jira 티켓에서 버그 할당 → Agent가 코드 분석·수정·테스트·PR 생성까지 자동 수행</td>
+        </tr>
+        <tr>
+          <td><strong>Code Review</strong></td>
+          <td>코드 리뷰 자동화</td>
+          <td>PR 자동 리뷰, 보안 취약점 감지, 코드 품질 제안, 코딩 표준 검증</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>PR 생성 시 자동 리뷰 트리거</div>
+            <div class="step"><span class="step-num">2</span>코드 품질·보안·성능 자동 점검</div>
+            <div class="step"><span class="step-num">3</span>인라인 코멘트로 개선 제안</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">GitHub Actions</span>
+            <span class="tag tag-green">GHAS</span>
+          </td>
+          <td><strong>품질 게이트:</strong> 모든 PR에 Copilot 리뷰 필수 → 시니어 개발자 리뷰 부담 50% 감소, 보안 취약점 조기 발견</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-box tip">
+    <strong>💡 ITO 기업 활용 팁</strong>
+    GitHub Copilot Coding Agent + Jira 연동은 오프쇼어 개발 모델에서 특히 유용합니다. 한국 PM이 Jira에 이슈 등록 → 베트남 개발팀이 Agent 지원으로 빠른 초기 구현 → 코드 리뷰 자동화로 품질 유지, 시차에 따른 생산성 손실을 최소화할 수 있습니다.
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 6: Dynamics 365 -->
+<!-- ============================================ -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="icon" style="background:#e6f4e6;">🏢</div>
+    <div>
+      <h2>06. Dynamics 365 Copilot</h2>
+      <p>영업, 서비스, 재무, 공급망 전 영역의 AI 자동화</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%;">모듈</th>
+          <th style="width:13%;">목적</th>
+          <th style="width:18%;">핵심 기능</th>
+          <th style="width:26%;">워크플로우 (Flow)</th>
+          <th style="width:12%;">연동</th>
+          <th style="width:21%;">활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sales</strong></td>
+          <td>영업 파이프라인 최적화</td>
+          <td>파이프라인 자동 구축, 기회 인리치먼트, 딜 성사 가속, 고영향 액션 추천</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>리드 유입 시 자동 스코어링</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 이메일·미팅 기록 분석</div>
+            <div class="step"><span class="step-num">3</span>"이 고객에게 다음에 할 액션" 추천</div>
+            <div class="step"><span class="step-num">4</span>제안서 초안 자동 생성 → 이메일 발송</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Outlook</span>
+            <span class="tag tag-green">Teams</span>
+            <span class="tag tag-purple">LinkedIn</span>
+          </td>
+          <td><strong>BD팀 활용:</strong> "지난 주 미팅한 고객 중 후속 조치가 필요한 건 분석" → 우선순위 리스트 + 각 건별 액션 플랜 자동 생성</td>
+        </tr>
+        <tr>
+          <td><strong>Service</strong></td>
+          <td>고객 서비스 자동화</td>
+          <td>관련 케이스 자동 연결, KB 문서 서핑, 답변 초안, 티켓 자동 라우팅</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>고객 문의 유입</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 유사 케이스 + KB 자동 검색</div>
+            <div class="step"><span class="step-num">3</span>답변 초안 생성 → 상담원 검토</div>
+            <div class="step"><span class="step-num">4</span>미해결 시 에스컬레이션 자동 라우팅</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Salesforce</span>
+            <span class="tag tag-green">ServiceNow</span>
+            <span class="tag tag-purple">Zendesk</span>
+          </td>
+          <td><strong>기술 지원:</strong> 고객 장애 신고 → "동일 증상 과거 케이스 3건 분석 → 해결 방법 초안 작성" → 평균 응답 시간 60% 단축</td>
+        </tr>
+        <tr>
+          <td><strong>Finance</strong></td>
+          <td>재무 자동화·규정 준수</td>
+          <td>재무 계획 자동화, 글로벌 규제 준수, 자금 흐름 분석, 예산 시뮬레이션</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"이번 분기 현금 흐름 예측해줘"</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 과거 데이터 기반 예측 모델 생성</div>
+            <div class="step"><span class="step-num">3</span>리스크 시나리오별 시뮬레이션</div>
+            <div class="step"><span class="step-num">4</span>경영진 보고용 대시보드 자동 생성</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Excel</span>
+            <span class="tag tag-green">Power BI</span>
+            <span class="tag tag-orange">SAP</span>
+          </td>
+          <td><strong>프로젝트 수익 관리:</strong> "각 프로젝트의 예산 소진율과 수익성 예측" → 위험 프로젝트 조기 식별</td>
+        </tr>
+        <tr>
+          <td><strong>Supply Chain</strong></td>
+          <td>공급망 최적화</td>
+          <td>가격-수요 상관 분석, CTP 날짜 보호, 공급업체 커뮤니케이션, AI 피킹, 재고 리밸런싱</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>수요 예측 모델 자동 업데이트</div>
+            <div class="step"><span class="step-num">2</span>재고 이상 감지 → 리밸런싱 제안</div>
+            <div class="step"><span class="step-num">3</span>공급업체에 자동 발주 커뮤니케이션</div>
+            <div class="step"><span class="step-num">4</span>물류 최적화 실행</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">SAP</span>
+            <span class="tag tag-green">Oracle</span>
+            <span class="tag tag-purple">Power BI</span>
+          </td>
+          <td><strong>납기 관리:</strong> "납기 지연 위험이 있는 프로젝트 식별하고 대안 공급업체 추천"</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 7: Security Copilot -->
+<!-- ============================================ -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="icon" style="background:#fde8e8;">🛡️</div>
+    <div>
+      <h2>07. Microsoft Security Copilot</h2>
+      <p>보안 운영의 AI 자동화 – 인시던트 대응부터 위협 헌팅까지</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%;">영역</th>
+          <th style="width:14%;">목적</th>
+          <th style="width:18%;">핵심 기능</th>
+          <th style="width:26%;">워크플로우 (Flow)</th>
+          <th style="width:12%;">연동</th>
+          <th style="width:18%;">활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>인시던트 대응</strong></td>
+          <td>보안 사고 자동 분석·대응</td>
+          <td>자동 인시던트 분석, 실행 가능한 요약, 단계별 복구 가이드, 분 단위 대응</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>보안 경고 자동 수집·분류</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 복합 경고 분석 → 요약</div>
+            <div class="step"><span class="step-num">3</span>단계별 복구 절차 자동 생성</div>
+            <div class="step"><span class="step-num">4</span>보안팀 승인 → 자동 복구 실행</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Defender XDR</span>
+            <span class="tag tag-green">Sentinel</span>
+            <span class="tag tag-purple">Intune</span>
+            <span class="tag tag-orange">Entra</span>
+          </td>
+          <td><strong>랜섬웨어 대응:</strong> 의심 행위 감지 → Copilot이 영향 범위 분석 → 격리·차단·복구 플레이북 자동 실행 (수일 → 수시간)</td>
+        </tr>
+        <tr>
+          <td><strong>위협 헌팅</strong></td>
+          <td>선제적 위협 탐지</td>
+          <td>자연어로 위협 쿼리 작성, 패턴 분석, 이상 행동 탐지</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"지난 7일간 비정상 로그인 패턴 조사"</div>
+            <div class="step"><span class="step-num">2</span>Copilot이 KQL 쿼리 자동 생성·실행</div>
+            <div class="step"><span class="step-num">3</span>위협 인텔리전스 크로스 레퍼런스</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Sentinel</span>
+            <span class="tag tag-green">Red Canary</span>
+            <span class="tag tag-purple">Jamf</span>
+          </td>
+          <td><strong>내부 위협 탐지:</strong> "비업무 시간 대량 데이터 다운로드 패턴 탐지" → 자동 경고 및 계정 잠금 플로우</td>
+        </tr>
+        <tr>
+          <td><strong>Security Agents (2026)</strong></td>
+          <td>자율 보안 에이전트</td>
+          <td>
+            Security Analyst Agent, Alert Triage Agent (피싱·클라우드·ID 경고 자동 분류), 12개 추가 에이전트
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>Agent가 24/7 경고 자동 모니터링</div>
+            <div class="step"><span class="step-num">2</span>자동 트리아지 → 우선순위 지정</div>
+            <div class="step"><span class="step-num">3</span>심각 건만 보안팀에 에스컬레이션</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Defender</span>
+            <span class="tag tag-green">Entra</span>
+          </td>
+          <td><strong>피싱 대응 자동화:</strong> 피싱 메일 신고 → Agent가 자동 분석·차단·유사 메일 전사 검색·교육 알림 발송</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 8: Copilot Agents -->
+<!-- ============================================ -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="icon" style="background:#ede8fd;">🤖</div>
+    <div>
+      <h2>08. Copilot Agents – 자율 에이전트 시스템</h2>
+      <p>2026년 핵심 트렌드: 보조(Assistant)에서 자율(Agent)로의 전환</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:12%;">에이전트 유형</th>
+          <th style="width:14%;">목적</th>
+          <th style="width:18%;">핵심 기능</th>
+          <th style="width:26%;">워크플로우 (Flow)</th>
+          <th style="width:12%;">구축 도구</th>
+          <th style="width:18%;">활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>M365 기본 에이전트</strong></td>
+          <td>M365 내 자율 업무 처리</td>
+          <td>
+            Word/Excel/PPT Agent Mode, SharePoint 에이전트, OneDrive 에이전트, Planner Project Manager
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>이벤트 트리거 (메일 수신, 파일 업로드 등)</div>
+            <div class="step"><span class="step-num">2</span>에이전트가 자율적으로 판단·실행</div>
+            <div class="step"><span class="step-num">3</span>결과를 사용자에게 알림</div>
+            <div class="step"><span class="step-num">4</span>필요시 사용자 승인 요청</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">M365</span>
+            <span class="tag tag-green">Graph</span>
+          </td>
+          <td><strong>보고서 자동화:</strong> 매주 월요일 → 에이전트가 지난주 데이터 수집 → Excel 분석 → PPT 생성 → 팀에 이메일 발송</td>
+        </tr>
+        <tr>
+          <td><strong>커스텀 에이전트</strong></td>
+          <td>업무 특화 자율 에이전트</td>
+          <td>Copilot Studio로 구축, 트리거·지시·가드레일 설정, 멀티 시스템 연계</td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>비즈니스 프로세스 정의</div>
+            <div class="step"><span class="step-num">2</span>Copilot Studio에서 에이전트 설계</div>
+            <div class="step"><span class="step-num">3</span>지식 소스 + 액션 + 커넥터 연결</div>
+            <div class="step"><span class="step-num">4</span>가드레일 설정 후 배포</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">Copilot Studio</span>
+            <span class="tag tag-green">Power Automate</span>
+            <span class="tag tag-purple">Azure</span>
+          </td>
+          <td><strong>채용 에이전트:</strong> 이력서 수신 → 자동 스크리닝 → 적합도 점수 산정 → 면접 일정 조율 → HR 대시보드 업데이트</td>
+        </tr>
+        <tr>
+          <td><strong>Copilot Cowork</strong></td>
+          <td>복잡한 멀티스텝 업무 수행</td>
+          <td>
+            복잡 요청을 단계별 분해, 여러 도구 오케스트레이션, 장시간(수 분~수 시간) 작업, 진행 상황 가시화
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>"내일 고객 미팅 준비해줘" (복합 요청)</div>
+            <div class="step"><span class="step-num">2</span>Cowork가 단계 분해: 이메일 분석 + 과거 미팅록 + 제안서 현황</div>
+            <div class="step"><span class="step-num">3</span>각 단계 자율 실행 (도구 교차 사용)</div>
+            <div class="step"><span class="step-num">4</span>결과물 통합 → 미팅 브리핑 문서 생성</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">M365 전체</span>
+            <span class="tag tag-green">Graph</span>
+          </td>
+          <td><strong>주간 업무 자동화:</strong> "이번 주 할 일 정리해줘" → 이메일·Teams·Planner 크로스 분석 → 우선순위별 태스크 정리 → 시간 블로킹 제안</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-box warn">
+    <strong>⚠️ 핵심 변화 (2026)</strong>
+    Copilot Agents는 단순 응답에서 "자율적 행동"으로 진화했습니다. 이벤트 감지 → 판단 → 실행 → 보고까지 사람 개입 없이 수행합니다. 단, 가드레일(guardrails)과 거버넌스 설정이 필수적이며, 도입 시 보안·컴플라이언스 팀과의 사전 협의가 반드시 필요합니다.
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 9: 외부 플러그인 & 커넥터 -->
+<!-- ============================================ -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <div class="icon" style="background:#fff3e0;">🔌</div>
+    <div>
+      <h2>09. 외부 플러그인 & Microsoft Graph 커넥터</h2>
+      <p>100개 이상의 외부 시스템 연동으로 Copilot의 능력을 확장</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%;">카테고리</th>
+          <th style="width:16%;">커넥터/플러그인</th>
+          <th style="width:14%;">연동 방식</th>
+          <th style="width:28%;">Copilot 활용 시나리오</th>
+          <th style="width:32%;">구체적 활용 사례</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CRM</strong></td>
+          <td>
+            <span class="tag tag-blue">Salesforce</span>
+            <span class="tag tag-blue">Dynamics CRM</span>
+            <span class="tag tag-blue">HubSpot</span>
+          </td>
+          <td>Graph 커넥터 (Synced) + Copilot Studio 커넥터</td>
+          <td>
+            Copilot Chat에서 "고객 A의 최근 거래 이력 조회" → CRM 데이터 자동 검색·요약<br>
+            영업 미팅 전 "이 고객의 파이프라인 현황 브리핑" 요청
+          </td>
+          <td><strong>영업 효율화:</strong> Teams에서 "ACME Corp 관련 모든 정보 요약" → Salesforce 딜 현황 + 최근 이메일 + Teams 대화 통합 브리핑</td>
+        </tr>
+        <tr>
+          <td><strong>ITSM</strong></td>
+          <td>
+            <span class="tag tag-green">ServiceNow</span>
+            <span class="tag tag-green">Jira</span>
+            <span class="tag tag-green">Zendesk</span>
+          </td>
+          <td>Graph 커넥터 + Power Automate 커넥터</td>
+          <td>
+            "내가 담당한 미해결 티켓 현황 보여줘" → ServiceNow 데이터 조회<br>
+            "이 에러 관련 기존 티켓 검색" → Jira 이슈 자동 검색
+          </td>
+          <td><strong>IT 지원 자동화:</strong> 직원이 Teams에서 "프린터 안 됨" → Copilot 에이전트가 ServiceNow 티켓 자동 생성 + 트러블슈팅 가이드 제공</td>
+        </tr>
+        <tr>
+          <td><strong>ERP</strong></td>
+          <td>
+            <span class="tag tag-orange">SAP</span>
+            <span class="tag tag-orange">Oracle</span>
+            <span class="tag tag-orange">Workday</span>
+          </td>
+          <td>Agentic Integration (MCP 기반), Power Automate 커넥터</td>
+          <td>
+            "이번 달 구매 오더 현황 조회" → SAP 데이터 자동 조회<br>
+            "휴가 잔여일수 확인" → Workday 연동
+          </td>
+          <td><strong>구매 자동화:</strong> 프로젝트 자재 요청 → Copilot이 SAP에서 재고 확인 → 부족 시 자동 발주 요청 → 승인 플로우 트리거</td>
+        </tr>
+        <tr>
+          <td><strong>협업·문서</strong></td>
+          <td>
+            <span class="tag tag-purple">Google Drive</span>
+            <span class="tag tag-purple">Box</span>
+            <span class="tag tag-purple">Confluence</span>
+            <span class="tag tag-purple">Notion</span>
+          </td>
+          <td>Graph 커넥터 (Synced/Federated)</td>
+          <td>
+            Copilot이 Google Drive + SharePoint 양쪽 문서를 통합 검색·참조<br>
+            "Confluence의 기술 위키에서 API 가이드 찾아줘"
+          </td>
+          <td><strong>지식 통합 검색:</strong> "프로젝트 X 관련 모든 문서 찾아줘" → SharePoint + Google Drive + Confluence에서 크로스 검색 결과 제공</td>
+        </tr>
+        <tr>
+          <td><strong>개발 도구</strong></td>
+          <td>
+            <span class="tag tag-teal">GitHub</span>
+            <span class="tag tag-teal">Azure DevOps</span>
+            <span class="tag tag-teal">GitLab</span>
+          </td>
+          <td>Graph 커넥터 + GitHub Copilot</td>
+          <td>
+            "최근 머지된 PR 중 보안 이슈 관련 건 조회"<br>
+            "이 버그 관련 코드 변경 히스토리 추적"
+          </td>
+          <td><strong>DevOps 인사이트:</strong> Teams에서 "이번 스프린트 개발 진행률" → GitHub Issues/PRs + Azure Boards 통합 현황</td>
+        </tr>
+        <tr>
+          <td><strong>커뮤니케이션</strong></td>
+          <td>
+            <span class="tag tag-red">Slack</span>
+            <span class="tag tag-red">Zoom</span>
+            <span class="tag tag-red">Webex</span>
+          </td>
+          <td>Power Automate 커넥터 + Copilot Studio</td>
+          <td>
+            Slack 채널 메시지를 Teams Copilot에서 통합 검색<br>
+            Zoom 미팅 녹화본에서 액션 아이템 추출
+          </td>
+          <td><strong>멀티 플랫폼 통합:</strong> 고객사가 Slack 사용 시 Copilot이 Slack + Teams 양쪽 대화를 통합 분석하여 브리핑 생성</td>
+        </tr>
+        <tr>
+          <td><strong>산업 특화</strong></td>
+          <td>
+            <span class="tag tag-gray">Veeva Vault</span>
+            <span class="tag tag-gray">MediaWiki</span>
+            <span class="tag tag-gray">Healthcare</span>
+          </td>
+          <td>Graph 커넥터 (GA 2026)</td>
+          <td>
+            생명과학: 임상 데이터 검색 및 규제 문서 참조<br>
+            제조: 공정 매뉴얼 검색 및 품질 관리
+          </td>
+          <td><strong>규제 대응:</strong> Veeva Vault 문서 기반으로 FDA 제출 문서 초안 자동 생성</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-box tip">
+    <strong>💡 커넥터 유형 비교</strong>
+    <strong>Synced 커넥터:</strong> 외부 데이터를 Microsoft Graph에 인덱싱 → 빠른 검색, 오프라인에서도 가능. 단, 데이터 동기화 지연 존재.<br>
+    <strong>Federated 커넥터 (2026 신규):</strong> MCP 프로토콜 기반 실시간 조회 → 항상 최신 데이터, 인덱싱 불필요. 실시간성이 중요한 ERP/CRM에 적합.
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 10: 부서별 시나리오 -->
+<!-- ============================================ -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <div class="icon" style="background:#e8f2fd;">🎯</div>
+    <div>
+      <h2>10. 부서별 도입 시나리오 (ITO/SI 기업 맞춤)</h2>
+      <p>리케이소프트와 같은 ITO/SI 기업에서의 부서별 Copilot 활용 전략</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:9%;">부서</th>
+          <th style="width:14%;">Pain Point</th>
+          <th style="width:18%;">Copilot 솔루션</th>
+          <th style="width:27%;">End-to-End 워크플로우</th>
+          <th style="width:12%;">필요 라이선스</th>
+          <th style="width:20%;">기대 효과</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>사업개발 (BD)</strong></td>
+          <td>RFP 대응 속도, 제안서 품질, 고객 인사이트 부족</td>
+          <td>
+            Copilot in Word/PPT + Outlook + Teams + Dynamics Sales
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>RFP 수신 → Copilot이 핵심 요구사항 추출</div>
+            <div class="step"><span class="step-num">2</span>과거 유사 프로젝트 레퍼런스 자동 검색 (SharePoint)</div>
+            <div class="step"><span class="step-num">3</span>제안서 초안 자동 생성 (Word Agent)</div>
+            <div class="step"><span class="step-num">4</span>프레젠테이션 자동 변환 (PPT Agent)</div>
+            <div class="step"><span class="step-num">5</span>Dynamics에 파이프라인 업데이트</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">M365 Copilot</span>
+            <span class="tag tag-green">Dynamics Sales</span>
+          </td>
+          <td>
+            제안서 작성 시간 <strong>60% 단축</strong><br>
+            RFP 대응률 <strong>2배 향상</strong><br>
+            Win Rate 개선
+          </td>
+        </tr>
+        <tr>
+          <td><strong>개발팀</strong></td>
+          <td>코드 품질, 온보딩 시간, 반복 작업, 시차 커뮤니케이션</td>
+          <td>
+            GitHub Copilot + Teams + Planner + Jira 커넥터
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>Jira 티켓 할당 → Coding Agent 자동 초기 구현</div>
+            <div class="step"><span class="step-num">2</span>코드 리뷰 자동화 → 보안 스캔</div>
+            <div class="step"><span class="step-num">3</span>Teams에서 한국-베트남 간 비동기 기술 논의</div>
+            <div class="step"><span class="step-num">4</span>Copilot이 회의 요약 → 결정사항 Planner에 자동 등록</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">GitHub Copilot Business</span>
+            <span class="tag tag-green">M365 Copilot</span>
+          </td>
+          <td>
+            개발 생산성 <strong>40% 향상</strong><br>
+            코드 리뷰 시간 <strong>50% 단축</strong><br>
+            온보딩 기간 <strong>70% 단축</strong>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>PM (프로젝트 관리)</strong></td>
+          <td>다중 프로젝트 관리 부담, 보고 지연, 리스크 조기 감지</td>
+          <td>
+            Teams + Planner + Excel + Power BI + Copilot Pages
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>데일리 스탠드업 → Copilot 자동 요약</div>
+            <div class="step"><span class="step-num">2</span>블로커·리스크 자동 식별 및 에스컬레이션</div>
+            <div class="step"><span class="step-num">3</span>주간 보고서 → Excel 데이터 + PPT 자동 생성</div>
+            <div class="step"><span class="step-num">4</span>Power BI 프로젝트 대시보드 실시간 업데이트</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">M365 Copilot</span>
+            <span class="tag tag-purple">Power BI Pro</span>
+          </td>
+          <td>
+            보고서 작성 <strong>70% 자동화</strong><br>
+            리스크 감지 <strong>1주 앞당김</strong><br>
+            회의 시간 <strong>30% 감소</strong>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>HR (인사)</strong></td>
+          <td>채용 프로세스, 직원 온보딩, 교육, 직원 경험</td>
+          <td>
+            Outlook + Forms + Viva + Power Automate + Copilot Studio Agent
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>채용 에이전트: 이력서 자동 스크리닝</div>
+            <div class="step"><span class="step-num">2</span>면접 일정 자동 조율 (Outlook + Bookings)</div>
+            <div class="step"><span class="step-num">3</span>신입 온보딩 에이전트: 첫 날 가이드 자동 제공</div>
+            <div class="step"><span class="step-num">4</span>Viva Pulse로 직원 만족도 추적</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">M365 Copilot</span>
+            <span class="tag tag-green">Copilot Studio</span>
+            <span class="tag tag-teal">Viva</span>
+          </td>
+          <td>
+            채용 프로세스 <strong>50% 단축</strong><br>
+            온보딩 만족도 <strong>향상</strong><br>
+            HR 반복 업무 <strong>60% 자동화</strong>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>재무/경영지원</strong></td>
+          <td>정산 지연, 수작업 보고, 규정 준수 부담</td>
+          <td>
+            Excel + Power BI + Power Automate + Dynamics Finance
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>인보이스 수신 → AI가 자동 데이터 추출</div>
+            <div class="step"><span class="step-num">2</span>ERP 매칭 → 이상 건 플래그</div>
+            <div class="step"><span class="step-num">3</span>월말 결산 보고서 자동 생성 (Excel Agent)</div>
+            <div class="step"><span class="step-num">4</span>경영진 대시보드 실시간 업데이트</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">M365 Copilot</span>
+            <span class="tag tag-orange">Dynamics Finance</span>
+            <span class="tag tag-purple">Power BI Pro</span>
+          </td>
+          <td>
+            인보이스 처리 <strong>80% 자동화</strong><br>
+            결산 소요일 <strong>3일 → 1일</strong><br>
+            실시간 재무 가시성
+          </td>
+        </tr>
+        <tr>
+          <td><strong>IT/인프라</strong></td>
+          <td>헬프데스크 부하, 보안 위협, 시스템 모니터링</td>
+          <td>
+            Security Copilot + Copilot Studio Agent + ServiceNow 커넥터
+          </td>
+          <td class="flow-cell">
+            <div class="step"><span class="step-num">1</span>IT 헬프데스크 에이전트 배포 (Teams)</div>
+            <div class="step"><span class="step-num">2</span>직원 문의 → 에이전트 자동 대응 → 미해결 시 티켓 생성</div>
+            <div class="step"><span class="step-num">3</span>Security Copilot으로 24/7 위협 모니터링</div>
+            <div class="step"><span class="step-num">4</span>인시던트 자동 대응 플레이북 실행</div>
+          </td>
+          <td>
+            <span class="tag tag-blue">M365 E5</span>
+            <span class="tag tag-green">Security Copilot</span>
+            <span class="tag tag-purple">Copilot Studio</span>
+          </td>
+          <td>
+            헬프데스크 문의 <strong>40% 자동 해결</strong><br>
+            보안 대응 시간 <strong>90% 단축</strong><br>
+            IT 인력 고부가가치 업무 집중
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================ -->
+<!-- SECTION 11: 로드맵 -->
+<!-- ============================================ -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <div class="icon" style="background:#e6f4e6;">🗺️</div>
+    <div>
+      <h2>11. 도입 로드맵 & 라이선싱 가이드</h2>
+      <p>단계별 도입 전략과 비용 구조</p>
+    </div>
+  </div>
+  <div class="section-body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%;">단계</th>
+          <th style="width:10%;">기간</th>
+          <th style="width:20%;">주요 활동</th>
+          <th style="width:20%;">도입 범위</th>
+          <th style="width:20%;">라이선스</th>
+          <th style="width:20%;">예상 비용 (참고)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Phase 1</strong><br><span class="tag tag-green">Quick Win</span></td>
+          <td>1~2개월</td>
+          <td>
+            핵심 사용자 파일럿<br>
+            M365 Copilot 기본 기능 활용<br>
+            사용자 교육
+          </td>
+          <td>
+            BD팀 + PM팀 (10~20명)<br>
+            Word, Excel, PPT, Outlook, Teams
+          </td>
+          <td>
+            M365 Copilot<br>
+            $30/user/month
+          </td>
+          <td>
+            20명 기준<br>
+            월 $600 (~80만원)
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Phase 2</strong><br><span class="tag tag-blue">확대</span></td>
+          <td>3~4개월</td>
+          <td>
+            개발팀에 GitHub Copilot 도입<br>
+            Power Platform 활용 시작<br>
+            첫 번째 커스텀 에이전트 구축
+          </td>
+          <td>
+            개발팀 (50~100명)<br>
+            Power Automate 업무 자동화<br>
+            Copilot Studio 파일럿
+          </td>
+          <td>
+            GitHub Copilot Business<br>
+            $19/user/month<br>
+            + Copilot Studio (pay-as-you-go)
+          </td>
+          <td>
+            100명 개발자 기준<br>
+            월 $1,900 (~250만원)<br>
+            + 에이전트 크레딧
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Phase 3</strong><br><span class="tag tag-purple">심화</span></td>
+          <td>5~6개월</td>
+          <td>
+            전사 확대<br>
+            외부 커넥터 연동 (CRM, ITSM, ERP)<br>
+            자율 에이전트 배포
+          </td>
+          <td>
+            전사 직원<br>
+            Dynamics 365 연동<br>
+            Security Copilot 도입
+          </td>
+          <td>
+            M365 E5/E7<br>
+            Dynamics 365<br>
+            Security Copilot
+          </td>
+          <td>
+            규모에 따라 상이<br>
+            MS 파트너사와 협의 필요
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Phase 4</strong><br><span class="tag tag-orange">최적화</span></td>
+          <td>6개월~</td>
+          <td>
+            ROI 측정 및 최적화<br>
+            에이전트 포트폴리오 관리<br>
+            고객사 대상 Copilot 컨설팅 서비스화
+          </td>
+          <td>
+            전사 최적화<br>
+            Copilot 기반 신규 서비스 개발<br>
+            고객사 디지털 전환 컨설팅
+          </td>
+          <td>
+            기존 라이선스 최적화<br>
+            + 고객사 프로젝트 수주
+          </td>
+          <td>
+            비용 센터 → <strong>수익 센터</strong><br>
+            Copilot 도입 컨설팅 매출
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-box tip">
+    <strong>💡 리케이소프트 전략 포인트</strong>
+    Phase 4에서 Copilot 도입 경험을 고객사 대상 컨설팅 서비스로 패키징하면, 내부 효율화 투자를 신규 비즈니스 기회로 전환할 수 있습니다. 특히 한국 중견기업의 M365 Copilot 도입 수요가 급증하고 있어, "Copilot 도입 + 커스텀 에이전트 개발" 패키지를 ITO 서비스에 추가하는 것을 권장합니다.
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="logo">Rikkeisoft Korea – BD Team Strategic Guide</div>
+  <p style="margin-top: 8px;">Microsoft Copilot 종합 가이드 | 2026년 3월 기준 | Prepared by AI Assistant</p>
+  <p style="margin-top: 4px; font-size: 0.8em; color: #999;">본 문서의 가격 정보 및 기능은 Microsoft의 업데이트에 따라 변경될 수 있습니다.</p>
+</div>
+
+</div>
+</body>
+</html>
